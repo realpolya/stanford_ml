@@ -30,3 +30,6 @@ plt.show()
 # cost – average of all losses
 
 plt_two_logistic_loss_curves()
+
+plt.close('all')
+cst = plt_logistic_cost(x_train,y_train)
