@@ -26,3 +26,7 @@ plt_logistic_squared_error(x_train,y_train)
 plt.show()
 # this plot is not even close to being as neat as the soup bowl
 
+# loss – measure of how wrong this prediction is
+# cost – average of all losses
+
+plt_two_logistic_loss_curves()
