@@ -157,6 +157,8 @@ def plt_simple_example(x, y):
     ax.legend(loc='lower right')
     ax.set_title("Example of Logistic Regression on Categorical Data")
 
+    plt.show()
+
 
 def plt_two_logistic_loss_curves():
     """ plots the logistic loss """
