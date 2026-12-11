@@ -35,6 +35,26 @@ def compute_cost_logistics(X, y, w, b):
         cost scalar
     '''
 
+    m = X.shape[0]
     cost = 0.0
 
+    # loop over all examples m
+    for i in range(m):
+
+        # vector dot product
+        z_i = np.dot(X[i],w) + b
+
+        # calculate sigmoid function
+        f_wb_i = sigmoid(z_i)
+
+        # add the loss to the total cost
+        cost += -y[i]*np.log(f_wb_i) - (1-y[i])*np.log(1-f_wb_i)
+
+    cost /= m
+
     return cost
+
+w_tmp = np.array([1,1])
+b_tmp = -3
+
+print("cost is:", compute_cost_logistics(X_train, y_train, w_tmp, b_tmp))
