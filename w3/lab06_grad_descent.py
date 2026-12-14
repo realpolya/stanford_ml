@@ -73,3 +73,59 @@ def compute_gradient_logistic(X, y, w, b):
     return dj_db, dj_dw
 
 
+# check the implementation of the function
+X_tmp = np.array([[0.5, 1.5], [1,1], [1.5, 0.5], [3, 0.5], [2, 2], [1, 2.5]])
+y_tmp = np.array([0, 0, 0, 1, 1, 1])
+w_tmp = np.array([2.,3.])
+b_tmp = 1.
+dj_db_tmp, dj_dw_tmp = compute_gradient_logistic(X_tmp, y_tmp, w_tmp, b_tmp)
+print(f"dj_db: {dj_db_tmp}" )
+print(f"dj_dw: {dj_dw_tmp.tolist()}" )
+
+
+# write function to approximate w, b
+def gradient_descent(X, y, w_in, b_in, alpha, num_iters):
+    '''
+    Performs batch gradient descent
+
+    Args: 
+        X – ndarray (m,n) – data of m examples with n features
+        y – ndarray (m,) – target values
+        w_in – ndarray (n,) – initial values of model parameters
+        b_in – scalar – initial values of model parameter
+        alpha – float – learning rate
+        num_iters – scalar – number of iterations to run gradient descent
+
+    Returns:
+        w – ndarray (n,) – updated values of parameters
+        b – scalar – updated value of parameter
+    '''
+
+    J_history = []
+
+    # create a copy of initial w
+    w = copy.deepcopy(w_in)
+    b = b_in
+
+    # loop over the number of iterations
+    for i in range(num_iters):
+
+        # calculate the gradient and update the parameters
+        dj_db, dj_dw = compute_gradient_logistic(X, y, w, b)
+
+        # update parameters
+        w -= alpha * dj_dw
+        b -= alpha * dj_db
+
+        # keep history of cost function
+        if i < 10000:
+            J_history.append(compute_cost_logistic(X, y, w, b))
+
+        # Print cost every at intervals 10 times or as many iterations if < 10
+        if i% math.ceil(num_iters / 10) == 0:
+            print(f"Iteration {i:4d}: Cost {J_history[-1]}   ")
+
+    return w, b, J_history
+        
+
+
